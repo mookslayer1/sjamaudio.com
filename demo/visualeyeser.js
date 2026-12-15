@@ -1,7 +1,7 @@
 /* Visualeyeser — web version.
    A straight port of the plug-in's SpectrumAnalyser and IrisRenderer (mookslayer1/SJAM-Audio---Visualeyeser):
    16384-point Blackman-Harris FFT folded into 320 log-spaced bands (20 Hz – 20 kHz), drawn as the granular iris.
-   Usage: SJAMVisualeyeser.mount(element, { sources: [{ id, label, url }] })
+   Usage: SJAMVisualeyeser.mount(element, { sources: [{ id, label, url, once? }] })  (once: play through once, no loop)
    Audio never leaves the visitor's browser: demo loops play from this site; a visitor's own file or microphone
    is analysed locally and is not uploaded anywhere. */
 (function () {
@@ -240,7 +240,10 @@
         src = ac.createMediaStreamSource(micStream); src.connect(mono);           // analysed only: never sent to the speakers
       } else {
         const b = await loadBuf(current); if (!b) return;
-        src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.connect(mono); src.connect(out); src.start();
+        const meta = sources.find(x => x.id === current) || {};
+        const me = src = ac.createBufferSource(); src.buffer = b; src.loop = !meta.once; src.connect(mono); src.connect(out);
+        src.onended = () => { if (src === me) stop(); };   // one-shot sources (the sweep) reset the Play button when done
+        src.start();
       }
       playing = true; const p = $('.play'); p.setAttribute('aria-pressed', 'true'); p.textContent = current === 'mic' ? '■ Stop listening' : '■ Stop';
     }
