@@ -86,9 +86,9 @@ h1{margin-bottom:14px}
 .hero .wrap{position:relative;z-index:2}
 .garden{position:absolute;inset:auto 0 0 0;height:clamp(88px,10vw,140px);z-index:2;pointer-events:none}
 .garden svg{width:100%;height:100%;display:block}
-.topiary{position:absolute;z-index:1;right:max(1.5vw,8px);bottom:clamp(10px,1.4vw,22px);width:clamp(120px,12vw,180px);pointer-events:none;filter:drop-shadow(0 24px 30px #0009)}
+.topiary{position:absolute;z-index:3;right:max(1.5vw,8px);bottom:clamp(2px,.6vw,10px);width:clamp(150px,15vw,230px);pointer-events:none;filter:drop-shadow(0 24px 30px #0009)}
 .topiary svg{width:100%;height:auto;display:block}
-.rackcol{padding-right:clamp(0px,9vw,150px)}
+.rackcol{padding-right:clamp(0px,14vw,230px)}
 .feature2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
 .fp{display:grid;grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none}
 .fp .shot{background:#19191d;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}.fp .shot.wide img{object-fit:contain!important;object-position:center!important;height:auto!important}.fp .shot img,.fp .shot svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
@@ -371,19 +371,28 @@ function drawPlugin(id){const p=P.find(x=>x.id===id),d=p.page;
 {let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const G=['#14251a','#1a2f20','#203a27','#284630','#2f5236','#3a5f3f'];
  const leaf=(x,y,sz,c,rot)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(sz*1.35).toFixed(1)}" ry="${sz.toFixed(1)}" fill="${c}" transform="rotate(${rot|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
- // clipped box ball in an aluminium planter
- let ball='';const cx=100,cy=92,R=70;
- for(let i=0;i<1100;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.96;
-   const lit=(x-cx)/R*-0.35+(cy-y)/R*0.55+r()*0.5;ball+=leaf(x,y,3+r()*2.2,G[Math.max(0,Math.min(5,Math.round(1.6+lit*3)))],r()*180)}
- for(let i=0;i<70;i++){const a=-Math.PI*0.95+r()*Math.PI*0.5,x=cx+Math.cos(a)*(R-2),y=cy+Math.sin(a)*(R-2);ball+=leaf(x,y,2.6,'#e8322b',r()*180).replace('fill="#e8322b"','fill="#e8322b" opacity=".18"')}
- $('topiary').innerHTML=`<svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg"><defs>
-  <linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#8d9195"/><stop offset=".35" stop-color="#e6e8e9"/><stop offset=".6" stop-color="#b7bbbe"/><stop offset="1" stop-color="#6f7377"/></linearGradient>
-  <radialGradient id="bs" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#2e5634"/><stop offset="1" stop-color="#14261a"/></radialGradient></defs>
-  <rect x="96" y="150" width="8" height="58" fill="#4a3a2a"/>
-  <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#bs)"/>${ball}
-  <rect x="44" y="204" width="112" height="122" rx="3" fill="url(#pl)"/><rect x="38" y="198" width="124" height="12" rx="2" fill="#d9dbdc"/>
-  <rect x="44" y="210" width="112" height="3" fill="#000" opacity=".25"/>
-  <text x="100" y="300" text-anchor="middle" font-family="Archivo Narrow, sans-serif" font-weight="700" font-size="9" letter-spacing="2" fill="#3f4347">SJAM AUDIO</text></svg>`;
+ // two-tier box topiary in a little white picket fence
+ const ballLeaves=(cx,cy,R,n)=>{let o='';for(let i=0;i<n;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.96;
+   const lit=(x-cx)/R*-0.35+(cy-y)/R*0.55+r()*0.5;o+=leaf(x,y,3+r()*2.2,G[Math.max(0,Math.min(5,Math.round(1.6+lit*3)))],r()*180)}
+   for(let i=0;i<Math.round(n/10);i++){const a=-Math.PI*0.97+r()*Math.PI*0.55,d=R-1-r()*5,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;o+=leaf(x,y,2.6,'#e8322b',r()*180).replace('fill="#e8322b"','fill="#e8322b" opacity=".07"')}
+   return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#bs)"/>`+o};
+ const FX=120,FY=318,FRX=104,FRY=24,PH=34;
+ const picket=(t)=>{const x=FX+Math.cos(t)*FRX,y=FY+Math.sin(t)*FRY,front=Math.sin(t)>0,sh=front?1:0.72,
+   c=`rgb(${Math.round(236*sh)},${Math.round(233*sh)},${Math.round(224*sh)})`,w=front?6:5;
+   return `<path d="M${(x-w/2).toFixed(1)} ${y.toFixed(1)} V${(y-PH+5).toFixed(1)} L${x.toFixed(1)} ${(y-PH).toFixed(1)} L${(x+w/2).toFixed(1)} ${(y-PH+5).toFixed(1)} V${y.toFixed(1)}Z" fill="${c}" stroke="#000" stroke-opacity=".18" stroke-width=".6"/>`};
+ const rail=(dy,front)=>{let d='';const n=48;for(let i=0;i<=n;i++){const t=(front?0:Math.PI)+i/n*Math.PI;d+=(i?'L':'M')+(FX+Math.cos(t)*FRX).toFixed(1)+' '+(FY+Math.sin(t)*FRY-dy).toFixed(1)}
+   return `<path d="${d}" fill="none" stroke="${front?'#eceae1':'#aaa79f'}" stroke-width="3" stroke-linecap="round"/>`};
+ const pk=front=>{let o='';const n=26;for(let i=0;i<n;i++){const t=(i+0.5)/n*Math.PI*2;if((Math.sin(t)>0)===front)o+=picket(t)}return o};
+ $('topiary').innerHTML=`<svg viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg"><defs>
+  <radialGradient id="bs" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#2e5634"/><stop offset="1" stop-color="#14261a"/></radialGradient>
+  <radialGradient id="soil" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#2a2119"/><stop offset="1" stop-color="#120e0a"/></radialGradient></defs>
+  ${rail(24,false)}${rail(10,false)}${pk(false)}
+  <ellipse cx="${FX}" cy="${FY}" rx="${FRX-6}" ry="${FRY-5}" fill="url(#soil)"/>
+  <ellipse cx="${FX}" cy="${FY-2}" rx="${FRX-14}" ry="${FRY-9}" fill="#1a2f20" opacity=".55"/>
+  <rect x="${FX-3.5}" y="236" width="7" height="${FY-236}" rx="2" fill="#4a3a2a"/>
+  <rect x="${FX-2.5}" y="110" width="5" height="40" rx="2" fill="#4a3a2a"/>
+  ${ballLeaves(FX,198,58,1000)}${ballLeaves(FX,84,38,560)}
+  ${pk(true)}${rail(24,true)}${rail(10,true)}</svg>`;
  // a low clipped box hedge along the foot of the hero
  const W=1600,H=140;let h='';
  for(let i=0;i<2600;i++){const x=r()*W,y=26+r()*(H-26),lit=(1-(y-26)/(H-26))*0.8+r()*0.25;h+=leaf(x,y,2.8+r()*2,G[Math.max(0,Math.min(5,Math.round(lit*4)))],r()*180)}
