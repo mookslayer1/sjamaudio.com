@@ -27,6 +27,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .view{display:none}.view.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="demo/visualeyeser.js"></script>
 </head>
 <body>
 
@@ -88,7 +89,7 @@ h1{margin-bottom:14px}
 .topiary{position:absolute;z-index:1;right:max(1.5vw,8px);bottom:clamp(10px,1.4vw,22px);width:clamp(120px,12vw,180px);pointer-events:none;filter:drop-shadow(0 24px 30px #0009)}
 .topiary svg{width:100%;height:auto;display:block}
 .rackcol{padding-right:clamp(0px,9vw,150px)}
-.feature2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.feature2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
 .fp{display:grid;grid-template-rows:auto 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none}
 .fp .shot{background:#19191d;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}.fp .shot.wide img{object-fit:contain!important;object-position:center!important;height:auto!important}.fp .shot img,.fp .shot svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .fp .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
@@ -264,7 +265,7 @@ const vis={
 /* ---------- real interface screenshots ---------- */
 /* interface screenshots live in images/ */
 const face=p=>p.img?`<img src="${p.img}" alt="${p.name} interface" loading="lazy" style="width:100%;height:auto;display:block">`:vis[p.vis]();
-const priceTxt=p=>p.price===0?'Free':p.price!=null?money(p.price):'Price TBC';
+const priceTxt=p=>p.forever?'Free forever':p.price===0?'Free':p.price!=null?money(p.price):'Price TBC';
 /* ---------- catalogue: latest builds ---------- */
 const P=[
  {id:'hard-slap',name:'Hard Slap',wide:true,cat:'Studio',fmt:'AU · VST3 · macOS',price:0,vis:'slap',img:'images/hard-slap.webp',
@@ -279,6 +280,12 @@ const P=[
   page:{lead:'The Band Saw works like a dynamic EQ with a multiband compressor’s brain. Each of its six bands is a slice of the spectrum that can compress, expand or gate on its own, and anything outside those slices passes through untouched. Until a band does something, it is completely transparent.',
    f:[['Cut only what you mean to','Bells, not crossovers: a band changes its own slice and nothing else, so the rest of the sound stays exactly as it was.'],['Phase and time per band','Flip, rotate and delay any slice to sort out spill and line up mics, without touching the rest of the signal.'],['Live or studio','ON AIR runs a 1.5 ms engine for the desk. Turn it off for a zero-phase engine with full delay compensation for the mix.']],
    specs:[['Formats','AU · VST3'],['System','macOS 11 or later'],['Processors','Apple Silicon and Intel'],['Latency','1.5 ms live · compensated in studio'],['Price','TBC']]}},
+ {id:'visualeyeser',name:'Visualeyeser',cat:'Analysis',fmt:'AU · VST3 · macOS',price:0,forever:true,vis:'iris',img:'images/visualeyeser.webp',demo:'visualeyeser',
+  tag:'A spectrum analyser shaped like an eye: lows at the pupil, highs at the rim, loudness as light.',
+  pts:['The pupil stays black; lows start at its edge and highs reach the rim, on a log scale so every octave gets the same width','Thousands of tiny cells coloured like a real iris glow brighter, and more of them light up, as the level rises','Hover any ring for its exact frequency, nearest note with cents, and level in dBFS','Release, Floor, Ceiling, Sparkle, Iris glow and Grain controls, plus Freeze to hold the picture','Mini mode shrinks the window to just the eye','16384-point FFT folded into 320 log-spaced bands; audio passes through untouched'],
+  page:{lead:'Visualeyeser shows your audio as an eye. Low end lights up around the pupil, highs out at the rim, and the louder a frequency gets, the brighter its cells glow. It is free, and it will stay free.',
+   f:[['See the whole spectrum at once','A log scale gives every octave the same width, so a kick, a vocal and a hi-hat all have room to show.'],['Hover for the detail','Point at any ring for its frequency, the nearest note with cents, and the live level.'],['Free forever','No trial, no catch. Download it, keep it, use it on every channel you like.']],
+   specs:[['Formats','AU · VST3'],['System','macOS 11 or later'],['Processors','Apple Silicon and Intel'],['Latency','None (analyser only)'],['Price','Free forever']]}},
  {id:'freqd-out',name:"Freq'd Out Multi",cat:'Live',fmt:'VST3 · macOS',price:null,vis:'freqd',img:'images/freqd-out.webp',
   tag:'A 24-notch feedback suppressor that rings out the system for you, then gets out of the way.',
   pts:['Run-and-done ring-out with a clear start and end, not a processor guessing during the show','24 notches start floating, find the feeding-back frequencies, sort themselves in order and lock with a safety cut','Hardware graphic-EQ faceplate: see every notch and its width at a glance','Desk first: hands each catch to the nearest GEQ band on an Allen & Heath Qu-series desk over MIDI, keeping a plugin notch only where the desk can’t hold it','Choose the GEQ (Main LR or mixes) and ring out each output in turn, with Undo restoring the desk exactly','Listen step reads the room first so steady noise isn’t mistaken for feedback']},
@@ -291,9 +298,6 @@ const P=[
  {id:'garden-gate',name:'Garden Gate',cat:'Live',fmt:'VST3 · macOS',price:null,vis:'gate',img:'images/garden-gate.webp',
   tag:'A smooth live vocal gate with de-reverb, made to pull the band out of the vocal mic.',
   pts:['Gentle, musical opening and closing, built for live vocals','Removes band bleed from the vocal mic','De-reverb built into the same processor','Good for cleaning live multitracks for post-show remixing','ON AIR mode for low-latency live use']},
- {id:'visualeyeser',name:'Visualeyeser',cat:'Analysis',fmt:'VST3 · macOS',price:null,vis:'iris',
-  tag:'A circular, iris-style spectrum analyser: lows at the centre, highs at the edge.',
-  pts:['Speaker-cone layout: low frequencies in the black centre, highs at the rim','Loudness shown as illumination, in fine cells rather than bars','Hover anywhere for the exact frequency and level','Dial controls','Also built into the range as a switchable view in other SJAM analysers']},
  {id:'cellar-floor',name:'Cellar Floor',cat:'Studio',fmt:'VST3 · macOS',price:null,vis:'cellar',img:'images/cellar-floor.webp',
   tag:'A sub-harmonic generator for bass and drums that tracks closely and stays shapeable.',
   pts:['Adds sub harmonics under bass and kick','SOURCE switch sets tracking for the instrument','ROOT control for the fundamental','Controls for shaping a dynamic, musical low end','Spectrum shows pre and post curves together, switchable to the Visualeyeser view']}
@@ -328,7 +332,7 @@ function drawPlugins(){
   $('plugList').innerHTML=P.filter(p=>filt==='All'||p.cat===filt).map(p=>{
     const inW=W.includes(p.id);
     return `<article class="plug" id="p-${p.id}"><div class="face${p.img?' real':''}">${face(p)}</div><div>
-      <h2>${p.name}</h2><div class="meta">${p.price===0?'<span class="v">Free</span>':''}<span>${p.fmt}</span><span>${p.cat}</span></div>
+      <h2>${p.name}</h2><div class="meta">${p.price===0?`<span class="v">${p.forever?'Free forever':'Free'}</span>`:''}<span>${p.fmt}</span><span>${p.cat}</span></div>
       <p>${p.tag}</p><ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul>
       <div class="buy"><span class="price">${priceTxt(p)}<small>${SALES_OPEN?'Instant download':'Not on sale yet'}</small></span>
       <button class="btn red" data-add="${p.id}" ${SALES_OPEN&&!inW?'':'disabled'}>${!SALES_OPEN?'Coming soon':inW?'In wallet':'Add to wallet'}</button>${p.page?`<a class="btn" href="#${p.id}">Product page</a>`:''}</div></div></article>`}).join('');
@@ -337,17 +341,19 @@ $('chips').onclick=e=>{const c=e.target.dataset.c;if(c){filt=c;drawPlugins()}};
 $('plugList').onclick=e=>{const id=e.target.dataset.add;if(id&&SALES_OPEN&&!W.includes(id)){W.push(id);save();drawWallet();drawPlugins()}};
 $('homeStrip').innerHTML=P.map(p=>`<a href="#plugins" data-go="${p.id}"><div>${face(p)}</div><span>${p.name}</span></a>`).join('');
 $('homeStrip').onclick=e=>{const a=e.target.closest('a');if(a)pending=a.dataset.go};
-$('featured').innerHTML=P.filter(p=>p.page).map(p=>`<a class="fp" href="#${p.id}"><div class="shot${p.wide?' wide':''}">${face(p)}</div><div class="txt"><div class="tagrow">${p.price===0?'<span class="free">Free</span>':''}<span>${p.fmt}</span></div><h3>${p.name}</h3><p>${p.tag}</p><span class="go">See ${p.name} →</span></div></a>`).join('');
+$('featured').innerHTML=P.filter(p=>p.page).map(p=>`<a class="fp" href="#${p.id}"><div class="shot${p.wide?' wide':''}">${face(p)}</div><div class="txt"><div class="tagrow">${p.price===0?`<span class="free">${p.forever?'Free forever':'Free'}</span>`:''}<span>${p.fmt}</span></div><h3>${p.name}</h3><p>${p.tag}</p><span class="go">${p.demo?'Try '+p.name+' live':'See '+p.name} →</span></div></a>`).join('');
 
 /* ---------- plugin product pages ---------- */
+let demoHandle=null;
 function drawPlugin(id){const p=P.find(x=>x.id===id),d=p.page;
   $('pluginBody').innerHTML=`<div class="band ph"><div class="wrap"><div>
     <a class="crumb" href="#plugins">← All plugins</a>
     <h1>${p.name}</h1><span class="pricechip${p.price===0?' free':''}">${priceTxt(p)}</span>
     <p>${d.lead}</p>
-    <div class="ctas"><button class="btn red" disabled>${p.price===0?'Free download soon':'Coming soon'}</button><a class="btn" href="#plugins">All plugins</a></div>
+    <div class="ctas">${p.demo?'<a class="btn red" href="#try" data-try>Try it live</a>':''}<button class="btn${p.demo?'':' red'}" disabled>${p.price===0?'Free download soon':'Coming soon'}</button><a class="btn" href="#plugins">All plugins</a></div>
   </div><div class="shot">${face(p)}</div></div></div>
-  <div class="band"><div class="wrap"><h2 style="margin-bottom:20px">What it does</h2><div class="feat">${d.f.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></div></div>
+  ${p.demo?`<div class="band" id="try"><div class="wrap"><h2 style="margin-bottom:6px">Try it live</h2><p style="color:var(--mute)">This is the real Visualeyeser analysis running in your browser. Pick a source and press play, or drop in your own track.</p><div id="demoMount"></div></div></div>`:''}
+  <div class="band"${p.demo?' style="padding-top:0"':''}><div class="wrap"><h2 style="margin-bottom:20px">What it does</h2><div class="feat">${d.f.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></div></div>
   <div class="band" style="padding-top:0"><div class="wrap two"><div>
     <h2 style="margin-bottom:14px">Listen</h2>
     <div class="listen"><div><b>Before</b><br>Audio examples coming with the release.</div><div><b>After</b><br>Recorded on real sessions and shows.</div></div>
@@ -355,7 +361,10 @@ function drawPlugin(id){const p=P.find(x=>x.id===id),d=p.page;
   </div><aside class="dl" aria-label="Get ${p.name}"><h3>Get ${p.name}</h3>
     ${d.specs.map(([k,v])=>`<div class="row"><span>${k}</span><span>${v}</span></div>`).join('')}
     <div class="btns"><button class="btn red" disabled>${p.price===0?'Download':'Add to wallet'}</button></div>
-    <p class="note">${p.price===0?'Free with an email sign-up when it launches.':'Not on sale yet. Buying opens here at launch.'}</p></aside></div></div>`;
+    <p class="note">${p.forever?'Free forever. Download with an email sign-up when it launches.':p.price===0?'Free with an email sign-up when it launches.':'Not on sale yet. Buying opens here at launch.'}</p></aside></div></div>`;
+  if(demoHandle){demoHandle.stop();demoHandle=null}
+  if(p.demo&&window.SJAMVisualeyeser){demoHandle=SJAMVisualeyeser.mount($('demoMount'),{sources:[{id:'mix',label:'Full mix',url:'audio/mix.mp3'},{id:'drums',label:'Drums',url:'audio/drums.mp3'},{id:'bass',label:'Bass',url:'audio/bass.mp3'},{id:'keys',label:'Keys',url:'audio/keys.mp3'},{id:'sweep',label:'Sweep 20 Hz–20 kHz',url:'audio/sweep.mp3'}]})}
+  const tr=document.querySelector('[data-try]');if(tr)tr.onclick=e=>{e.preventDefault();$('try').scrollIntoView({behavior:'smooth'})};
 }
 
 /* ---------- the shrubbery (classy) ---------- */
@@ -431,7 +440,7 @@ function route(){
   const perf=PERF[h];const plug=P.find(x=>x.id===h&&x.page);const v=perf?'perfect':plug?'plugin':(['home','plugins'].includes(h)?h:'home');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(plug?'plugins':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(perf)drawPerfect(h);if(plug)drawPlugin(h);
+  if(perf)drawPerfect(h);if(plug)drawPlugin(h);else if(demoHandle){demoHandle.stop();demoHandle=null}
   document.title=perf?perf.n+' · SJAM Audio':plug?plug.name+' · SJAM Audio':v==='plugins'?'Plugins · SJAM Audio':'SJAM Audio';
   if(v==='plugins'&&pending){const el=$('p-'+pending);pending=null;if(el){el.scrollIntoView();return}}
   window.scrollTo(0,0);
