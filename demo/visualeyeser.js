@@ -194,7 +194,7 @@
           <input type="file" accept="audio/*" hidden></div>
         <button class="play" aria-pressed="false">▶ Play</button>
         <div class="ve-ctl">${ctl.map(([id, l, mn, mx, st, v, u]) => `<label for="ve-${id}">${l}</label><output id="ve-o-${id}">${v}${u}</output><input id="ve-${id}" type="range" min="${mn}" max="${mx}" step="${st}" value="${v}" data-u="${u}">`).join('')}
-          <label for="ve-vol">Volume</label><output id="ve-o-vol">70%</output><input id="ve-vol" type="range" min="0" max="100" step="1" value="70" data-u="%"></div>
+          <label for="ve-vol">Volume</label><output id="ve-o-vol">40%</output><input id="ve-vol" type="range" min="0" max="100" step="1" value="40" data-u="%"></div>
         <div class="ve-row"><button class="frz" aria-pressed="false">Freeze</button></div>
         <p class="ve-note">Hover the iris to read any ring. Your own file or microphone is analysed in your browser and never uploaded.</p>
       </div></div>`;

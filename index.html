@@ -363,7 +363,7 @@ function drawPlugin(id){const p=P.find(x=>x.id===id),d=p.page;
     <div class="btns"><button class="btn red" disabled>${p.price===0?'Download':'Add to wallet'}</button></div>
     <p class="note">${p.forever?'Free forever. Download with an email sign-up when it launches.':p.price===0?'Free with an email sign-up when it launches.':'Not on sale yet. Buying opens here at launch.'}</p></aside></div></div>`;
   if(demoHandle){demoHandle.stop();demoHandle=null}
-  if(p.demo&&window.SJAMVisualeyeser){demoHandle=SJAMVisualeyeser.mount($('demoMount'),{sources:[{id:'mix',label:'Full mix',url:'audio/mix.mp3'},{id:'drums',label:'Drums',url:'audio/drums.mp3'},{id:'bass',label:'Bass',url:'audio/bass.mp3'},{id:'keys',label:'Keys',url:'audio/keys.mp3'},{id:'sweep',label:'Sweep 20 Hz–20 kHz',url:'audio/sweep.mp3'}]})}
+  if(p.demo&&window.SJAMVisualeyeser){demoHandle=SJAMVisualeyeser.mount($('demoMount'),{sources:[{id:'mix',label:'Full mix',url:'audio/mix.mp3'},{id:'drums',label:'Drums',url:'audio/drums.mp3'},{id:'bass',label:'Bass',url:'audio/bass.mp3'},{id:'keys',label:'Keys',url:'audio/keys.mp3'},{id:'sweep',label:'Sine sweep (quiet)',url:'audio/sweep.mp3'}]})}
   const tr=document.querySelector('[data-try]');if(tr)tr.onclick=e=>{e.preventDefault();$('try').scrollIntoView({behavior:'smooth'})};
 }
 
