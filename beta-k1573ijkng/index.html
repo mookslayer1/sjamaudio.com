@@ -77,8 +77,8 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc,var(--red))
   <p class="thanks">Send opens your email app with everything filled in. If you use webmail, press Copy instead and paste it into an email to <span class="to"></span>.</p>
 </main>
 <script>
-// Where the feedback emails go. Set this before sharing the link.
-const BETA_EMAIL = '';
+// Where the feedback emails go (joined here so simple address-harvesting bots miss it).
+const BETA_EMAIL = ['s.jallen10', 'gmail.com'].join('@');
 
 const PLUGINS = [
   ['hard-slap','Hard Slap','#e0463a','A short, angry delay for slapback echoes and thick doubles. Add grit with three kinds of drive, and put the filters before or after the echo.'],
