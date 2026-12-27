@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>SJAM Audio · Beta feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121314;--panel:#1c1e20;--ink:#ecebe7;--mute:#9a9da2;--line:#2d3033;--red:#e8322b;--card:#17191b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;font:800 20px Archivo,sans-serif;color:#fff;text-decoration:none}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+h1{font:800 clamp(30px,4.6vw,46px)/1.08 Archivo,sans-serif;margin:34px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 26px;font-size:17px}
+.you{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;max-width:760px;margin-bottom:34px}
+label.f{display:block;font:700 13px 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input[type=text]{width:100%;min-height:44px;padding:9px 12px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Archivo,sans-serif}
+input[type=text]::placeholder{color:#6d7075}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc,var(--red));outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.card{--acc:var(--red);perspective:1400px;height:236px}
+.inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 30px #0006;padding:14px 16px 12px;display:flex;flex-direction:column;overflow:hidden}
+.face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc)}
+.back{transform:rotateY(180deg);justify-content:space-between}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.name{font:800 19px Archivo,sans-serif;margin:0;letter-spacing:-.005em}
+.flip{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.flip:hover{color:var(--ink);border-color:var(--acc)}
+.stars{display:flex;gap:2px;margin:6px 0 4px;border:0;padding:0}
+.stars legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:27px;line-height:1;cursor:pointer;color:#3a3d41;padding:2px 3px;transition:color .1s,transform .1s}
+.stars label.on{color:var(--acc)}
+.stars label:hover{transform:scale(1.12)}
+.stars input:focus-visible+label{outline:2px solid var(--acc);border-radius:4px}
+.q{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px;margin-top:7px}
+.q span{font:700 12px 'Archivo Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.q input{min-height:38px;padding:7px 10px;font-size:14px}
+.what{font:500 15px/1.5 Archivo,sans-serif;margin:8px 0 0;color:#d8d6d0}
+.foot{display:flex;justify-content:space-between;align-items:center;font:700 11px 'Archivo Narrow',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.foot b{color:var(--acc)}
+.send{position:sticky;bottom:0;margin-top:30px;padding:12px 0 14px;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -12px 24px var(--bg)}
+.sendrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.status{color:var(--mute);font-size:14px}
+.thanks{color:var(--mute);font-size:14px;margin:28px 0 40px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+@media(max-width:620px){.you{grid-template-columns:minmax(0,1fr)}.btn{min-height:44px;padding:0 14px;font-size:14px}.status{width:100%;font-size:13px}.sendrow{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><i></i>SJAM Audio</a></div></header>
+<main class="wrap">
+  <h1>Beta feedback</h1>
+  <p class="lead">Thanks for testing. Each card is one plugin: give it stars, name your favourite feature and one thing you'd change. Flip a card to see what the plugin does. Skip any you haven't tried, then press Send at the bottom.</p>
+  <div class="you">
+    <div><label class="f" for="who">Your name</label><input type="text" id="who" autocomplete="name" placeholder="So we know who said what"></div>
+    <div><label class="f" for="info">About you (optional)</label><input type="text" id="info" placeholder="e.g. live engineer, LUNA on a MacBook, Windows 11 + Reaper"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="send">
+    <div class="sendrow">
+      <button class="btn red" id="send">Send my feedback</button>
+      <button class="btn" id="copy">Copy my answers</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </div>
+  <p class="thanks">Send opens your email app with everything filled in. If you use webmail, press Copy instead and paste it into an email to <span class="to"></span>.</p>
+</main>
+<script>
+// Where the feedback emails go. Set this before sharing the link.
+const BETA_EMAIL = '';
+
+const PLUGINS = [
+  ['hard-slap','Hard Slap','#e0463a','A short, angry delay for slapback echoes and thick doubles. Add grit with three kinds of drive, and put the filters before or after the echo.'],
+  ['band-saw','The Band Saw','#e8902b','Six-band dynamics that only touch the frequencies you pick. Each band can compress, expand or gate its own slice; everything else passes through untouched.'],
+  ['visualeyeser','Visualeyeser','#5b9bd5','A spectrum analyser shaped like an eye. Lows glow round the pupil, highs at the rim, and louder frequencies shine brighter. Hover for the exact note and level.'],
+  ['freqd-out','Freq\u2019d Out Multi','#3fb6a8','A feedback killer for live sound. Press Start and it listens, rings out the system, and places narrow notches only where feedback lives.'],
+  ['grim-repeater','Grim Repeater','#9a7bd8','Three delays in one, each with its own drive, modulation and filters. Run them in series or in parallel, and duck the repeats under the dry signal.'],
+  ['sub-station','Sub Station','#e8a33a','A two-band bass channel strip. Split the sub from the mids, then shape each with filters, note-locked EQ, compression and drive.'],
+  ['garden-gate','Garden Gate','#6bbf59','A smooth gate for live vocal mics that clears band bleed between phrases, with built-in de-reverb to dry out the room.'],
+  ['cellar-floor','Cellar Floor','#c98b3c','Adds sub-harmonics an octave or two below bass, kick and 808, following the notes as they are played.']
+];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+
+$('cards').innerHTML = PLUGINS.map(([id, name, acc, what]) => `
+  <article class="card" id="c-${id}" style="--acc:${acc}" aria-label="${esc(name)}">
+    <div class="inner">
+      <div class="face front">
+        <div class="top"><h2 class="name">${esc(name)}</h2><button class="flip" type="button" data-flip aria-label="What does ${esc(name)} do?">What it does ↻</button></div>
+        <fieldset class="stars"><legend>Stars for ${esc(name)}</legend>
+          ${[1,2,3,4,5].map(n => `<input type="radio" name="r-${id}" id="r-${id}-${n}" value="${n}"><label for="r-${id}-${n}" title="${n} star${n>1?'s':''}" aria-label="${n} star${n>1?'s':''}">★</label>`).join('')}
+        </fieldset>
+        <div class="q"><span>Best feature</span><input type="text" maxlength="90" data-k="best" aria-label="Best feature of ${esc(name)}"></div>
+        <div class="q"><span>One change</span><input type="text" maxlength="90" data-k="change" aria-label="One change to ${esc(name)}"></div>
+        <div class="foot" style="margin-top:auto;padding-top:8px"><span>SJAM <b>Audio</b></span><span>Beta</span></div>
+      </div>
+      <div class="face back" inert>
+        <div><div class="top"><h2 class="name">${esc(name)}</h2><button class="flip" type="button" data-flip aria-label="Back to the ${esc(name)} questions">Back ↻</button></div>
+        <p class="what">${esc(what)}</p></div>
+        <div class="foot"><span>SJAM <b>Audio</b></span><span>sjamaudio.com</span></div>
+      </div>
+    </div>
+  </article>`).join('');
+
+// flip
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-flip]'); if (!b) return;
+  const card = b.closest('.card'), on = !card.classList.contains('flipped');
+  card.classList.toggle('flipped', on);
+  card.querySelector('.front').inert = on; card.querySelector('.back').inert = !on;
+  card.querySelector(on ? '.back [data-flip]' : '.front [data-flip]').focus({ preventScroll: true });
+});
+
+// stars light up to the chosen one
+function paintStars(id) {
+  const v = +(document.querySelector(`input[name="r-${id}"]:checked`) || {}).value || 0;
+  document.querySelectorAll(`#c-${id} .stars label`).forEach((l, i) => l.classList.toggle('on', i < v));
+}
+
+// keep answers in this browser, so a half-done form survives a reload
+const KEY = 'sjam-beta-v1';
+function collect() {
+  return { who: $('who').value.trim(), info: $('info').value.trim(),
+    cards: PLUGINS.map(([id, name]) => {
+      const c = $('c-' + id);
+      return { id, name, stars: +(c.querySelector('input[type=radio]:checked') || {}).value || 0,
+        best: c.querySelector('[data-k=best]').value.trim(), change: c.querySelector('[data-k=change]').value.trim() };
+    }) };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }
+function restore() {
+  let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!d) return;
+  $('who').value = d.who || ''; $('info').value = d.info || '';
+  (d.cards || []).forEach(x => {
+    const c = $('c-' + x.id); if (!c) return;
+    if (x.stars) { const r = c.querySelector(`input[value="${x.stars}"]`); if (r) r.checked = true; }
+    c.querySelector('[data-k=best]').value = x.best || ''; c.querySelector('[data-k=change]').value = x.change || '';
+  });
+}
+document.addEventListener('input', e => { if (e.target.type === 'radio') paintStars(e.target.name.slice(2)); save(); refresh(); });
+restore(); PLUGINS.forEach(([id]) => paintStars(id));
+
+function answered(d) { return d.cards.filter(c => c.stars || c.best || c.change); }
+function bodyText(d) {
+  const lines = ['SJAM Audio beta feedback', '', 'Name: ' + (d.who || '(not given)')];
+  if (d.info) lines.push('About me: ' + d.info);
+  answered(d).forEach(c => {
+    lines.push('', c.name + ': ' + (c.stars ? '★'.repeat(c.stars) + '☆'.repeat(5 - c.stars) + ' (' + c.stars + '/5)' : 'no stars'));
+    if (c.best) lines.push('Best feature: ' + c.best);
+    if (c.change) lines.push('One change: ' + c.change);
+  });
+  return lines.join('\n');
+}
+function refresh() {
+  const d = collect(), n = answered(d).length;
+  $('status').textContent = n ? `${n} card${n > 1 ? 's' : ''} filled in` : 'Fill in at least one card';
+  $('send').disabled = !n || !BETA_EMAIL; $('copy').disabled = !n;
+  document.querySelector('.to').textContent = BETA_EMAIL || 'SJAM Audio';
+}
+refresh();
+
+$('send').onclick = () => {
+  const d = collect(), subject = 'SJAM beta feedback' + (d.who ? ' from ' + d.who : '');
+  location.href = 'mailto:' + BETA_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText(d));
+  $('status').textContent = 'Your email app should open with it all filled in. Just press send there.';
+};
+$('copy').onclick = async () => {
+  const t = bodyText(collect());
+  try { await navigator.clipboard.writeText(t); $('status').textContent = 'Copied. Paste it into an email' + (BETA_EMAIL ? ' to ' + BETA_EMAIL : '') + '.'; }
+  catch (e) { $('status').textContent = 'Copy was blocked by your browser. Try Send instead.'; }
+};
+</script>
+</body>
+</html>
