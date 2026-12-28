@@ -23,7 +23,7 @@ input[type=text]{width:100%;min-height:44px;padding:9px 12px;border-radius:7px;b
 input[type=text]::placeholder{color:#6d7075}
 input:focus-visible,button:focus-visible{outline:2px solid var(--acc,var(--red));outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
-.card{--acc:var(--red);perspective:1400px;height:236px}
+.card{--acc:var(--red);perspective:1400px;height:262px}
 .inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .card.flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 30px #0006;padding:14px 16px 12px;display:flex;flex-direction:column;overflow:hidden}
@@ -88,7 +88,8 @@ const PLUGINS = [
   ['grim-repeater','Grim Repeater','#9a7bd8','Three delays in one, each with its own drive, modulation and filters. Run them in series or in parallel, and duck the repeats under the dry signal.'],
   ['sub-station','Sub Station','#e8a33a','A two-band bass channel strip. Split the sub from the mids, then shape each with filters, note-locked EQ, compression and drive.'],
   ['garden-gate','Garden Gate','#6bbf59','A smooth gate for live vocal mics that clears band bleed between phrases, with built-in de-reverb to dry out the room.'],
-  ['cellar-floor','Cellar Floor','#c98b3c','Adds sub-harmonics an octave or two below bass, kick and 808, following the notes as they are played.']
+  ['cellar-floor','Cellar Floor','#c98b3c','Adds sub-harmonics an octave or two below bass, kick and 808, following the notes as they are played.'],
+  ['favourite-compressor','Your Favourite Compressor','#d46a92','Five classic compressor characters in one plugin: FET, Opto, VCA, Bus and Harmonic. Zero latency, with a mix knob for parallel squash and auto makeup gain.']
 ];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
