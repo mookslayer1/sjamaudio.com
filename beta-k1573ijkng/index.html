@@ -52,6 +52,9 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc,var(--red))
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .status{color:var(--mute);font-size:14px}
+.getbox{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 30px}
+.getbox p{margin:0;color:var(--mute);font-size:14px;flex:1 1 280px}
+.getbox b{color:var(--ink)}
 .thanks{color:var(--mute);font-size:14px;margin:28px 0 40px;max-width:62ch}
 @media (prefers-reduced-motion:reduce){.inner{transition:none}}
 @media(max-width:620px){.you{grid-template-columns:minmax(0,1fr)}.btn{min-height:44px;padding:0 14px;font-size:14px}.status{width:100%;font-size:13px}.sendrow{gap:8px}}
@@ -61,7 +64,11 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc,var(--red))
 <header><div class="wrap"><a class="logo" href="/"><i></i>SJAM Audio</a></div></header>
 <main class="wrap">
   <h1>Beta feedback</h1>
-  <p class="lead">Thanks for testing. Each card is one plugin: give it stars, name your favourite feature and one thing you'd change. Flip a card to see what the plugin does. Skip any you haven't tried, then press Send at the bottom.</p>
+  <p class="lead">Thanks for testing. Download the plug-ins below, try them, then use the cards. Each card is one plugin: give it stars, name your favourite feature and one thing you'd change. Flip a card to see what the plugin does. Skip any you haven't tried, then press Send at the bottom.</p>
+  <div class="getbox">
+    <a class="btn red" href="SJAM-Audio-Beta-Mac.zip?v=1" download>Download all plug-ins (Mac, 60 MB)</a>
+    <p><b>All 9 plug-ins, AU and VST3.</b> Unzip, then right-click <b>Install SJAM Beta.command</b> and choose Open. The readme inside has the details. Windows builds are coming.</p>
+  </div>
   <div class="you">
     <div><label class="f" for="who">Your name</label><input type="text" id="who" autocomplete="name" placeholder="So we know who said what"></div>
     <div><label class="f" for="info">About you (optional)</label><input type="text" id="info" placeholder="e.g. live engineer, LUNA on a MacBook, Windows 11 + Reaper"></div>
